@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AdraZobo Gallery</title>
+
+  <!-- TailwindCSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Anime.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+
+  <style>
+    body {
+      background: linear-gradient(to bottom right, #fef2f2, #ffe4e6);
+      overflow-x: hidden;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.5rem;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+      transform: translateY(0);
+      cursor: pointer;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.05);
+      box-shadow: 0 15px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 1.5rem;
+    }
+
+    .floating {
+      animation: float ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .page-title {
+      font-size: 3rem;
+      font-weight: 800;
+      text-align: center;
+      color: #b91c1c;
+      margin-top: 3rem;
+      margin-bottom: 2rem;
+    }
+
+  </style>
+</head>
+
+<body>
+  <header class="text-center py-6 bg-red-600 text-white shadow-md">
+    <h1 class="text-4xl font-bold tracking-wide">AdraZobo Gallery</h1>
+    <p class="text-lg opacity-80">Moments, Memories, and Fruity Magic 🍹</p>
+  </header>
+
+  <section class="max-w-7xl mx-auto">
+    <h2 class="page-title">Our Colorful World</h2>
+
+    <div class="gallery-grid">
+      <!-- Gallery Items -->
+      <div class="gallery-item"><img src="/images/a.jpg" alt="Zobo 1"></div>
+      <div class="gallery-item"><img src="/images/b.jpg" alt="Zobo 1"></div>
+      <div class="gallery-item"><img src="/images/c.jpg" alt="Zobo 1"></div>
+      <div class="gallery-item"><img src="/images/d.jpg" alt="Zobo 1"></div>
+    </div>
+  </section>
+
+
+  <script>
+    // Floating random animation using Anime.js
+    document.addEventListener('DOMContentLoaded', () => {
+      const items = document.querySelectorAll('.gallery-item');
+
+      items.forEach((item, i) => {
+        const randomDelay = Math.random() * 1000;
+        const randomDuration = 3000 + Math.random() * 4000;
+        const randomDistance = 10 + Math.random() * 15;
+
+        anime({
+          targets: item,
+          translateY: [0, -randomDistance],
+          direction: 'alternate',
+          loop: true,
+          easing: 'easeInOutSine',
+          duration: randomDuration,
+          delay: randomDelay
+        });
+      });
+    });
+  </script>
+</body>
+</html>

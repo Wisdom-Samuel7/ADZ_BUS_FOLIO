@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AdraZobo | More</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+  <style>
+    body {
+      background-color: #fff8f8;
+      overflow-x: hidden;
+      color: #333;
+    }
+
+    /* PRODUCT SHOWCASE */
+    .flavor-showcase {
+      background: linear-gradient(135deg, #fff5f5, #ffe6e6);
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .flavor-title {
+      font-size: 3rem;
+      color: #b91c1c;
+      margin-bottom: 40px;
+      font-weight: 700;
+    }
+
+    .flavor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .flavor-card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      padding: 30px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      opacity: 0;
+      transform: translateY(60px);
+    }
+
+    .flavor-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 15px 30px rgba(255, 0, 0, 0.2);
+    }
+
+    .flavor-card img {
+      width: 80px;
+      margin: 0 auto 15px;
+    }
+
+    .flavor-card h3 {
+      font-size: 1.5rem;
+      color: #b91c1c;
+      margin-bottom: 10px;
+    }
+
+    /* CTA SECTION */
+    .cta-section {
+      background: linear-gradient(120deg, #b91c1c, #ef4444);
+      color: white;
+      text-align: center;
+      padding: 100px 20px;
+    }
+
+    .cta-section h2 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .cta-section p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+    }
+
+    .cta-btn {
+      background: white;
+      color: #b91c1c;
+      font-weight: 600;
+      padding: 12px 30px;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+
+    .cta-btn:hover {
+      background: #fde68a;
+      transform: scale(1.05);
+    }
+
+    /* FAQ SECTION */
+    .faq-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 80px 20px;
+    }
+
+    .faq-title {
+      text-align: center;
+      font-size: 2.5rem;
+      color: #b91c1c;
+      margin-bottom: 40px;
+      font-weight: 700;
+    }
+
+    .faq-item {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .faq-question {
+      font-size: 1.2rem;
+      font-weight: 600;
+      padding: 20px;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .faq-answer {
+      padding: 20px;
+      font-size: 1rem;
+      color: #555;
+      display: none;
+    }
+
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+
+    .faq-item.active {
+      box-shadow: 0 10px 25px rgba(255, 0, 0, 0.2);
+    }
+/* Footer Floating Bubbles */
+@keyframes rise {
+  0% { transform: translateY(0); opacity: 0.4; }
+  100% { transform: translateY(-250px); opacity: 0; }
+}
+.bubble-footer {
+  animation: rise 6s ease-in infinite;
+}
+.bubble-footer:nth-child(2) {
+  animation-delay: 2s;
+}
+.bubble-footer:nth-child(3) {
+  animation-delay: 4s;
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- 🍓 PRODUCT SHOWCASE -->
+  <section class="flavor-showcase">
+    <h2 class="flavor-title">Our Flavors</h2>
+    <div class="flavor-grid">
+      <div class="flavor-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/415/415733.png" alt="Classic Zobo">
+        <h3>Classic Zobo</h3>
+        <p>Rich hibiscus flavor crafted for timeless refreshment.</p>
+      </div>
+      <div class="flavor-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" alt="Pineapple Twist">
+        <h3>Pineapple Twist</h3>
+        <p>Sweet tropical notes blended perfectly with natural zest.</p>
+      </div>
+      <div class="flavor-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/135/135702.png" alt="Mint Cool">
+        <h3>Mint Cool</h3>
+        <p>A refreshing spin with cool herbal undertones.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔥 CTA SECTION -->
+  <section class="cta-section">
+    <h2>Ready to Taste the Magic?</h2>
+    <p>Join thousands who choose AdraZobo for authentic refreshment.</p>
+    <a href="https://wa.me/2349067338756" class="cta-btn">Order on WhatsApp</a>
+  </section>
+
+  <!-- 💡 FAQ SECTION -->
+  <section class="faq-container">
+    <h2 class="faq-title">Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+      <div class="faq-question">What makes AdraZobo unique?</div>
+      <div class="faq-answer">We use 100% natural ingredients and creative blends that stand out in flavor and freshness.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">Do you deliver nationwide?</div>
+      <div class="faq-answer">Yes! We deliver across Nigeria — fast and safely preserved.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">Can I customize my order?</div>
+      <div class="faq-answer">Absolutely. You can choose flavor intensity, bottle size, and even label personalization.</div>
+    </div>
+  </section>
+
+
+  <!-- 🌿 FOOTER SECTION -->
+<footer class="relative bg-gradient-to-r from-red-600 via-rose-500 to-red-400 text-white py-16 px-8 overflow-hidden">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-4 sm:grid-cols-2 gap-10">
+    
+    <!-- Brand -->
+    <div class="footer-col opacity-0">
+      <h3 class="text-3xl font-extrabold mb-3">AdraZobo</h3>
+      <p class="text-sm leading-relaxed opacity-90">Taste the fruity magic! A proudly Nigerian beverage brand rooted in nature, health, and pure creativity.</p>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-col opacity-0">
+      <h4 class="text-xl font-semibold mb-4">Quick Links</h4>
+      <ul class="space-y-2 text-sm">
+        <!-- <li><a href="#about" class="hover:text-yellow-200 transition">About Us</a></li>
+        <li><a href="#testimonials" class="hover:text-yellow-200 transition">Testimonials</a></li> -->
+        <li><a href="more.html" class="hover:text-yellow-200 transition">Explore More</a></li>
+        <li><a href="https://wa.me/2349067338756" class="hover:text-yellow-200 transition">Order Now</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div class="footer-col opacity-0">
+      <h4 class="text-xl font-semibold mb-4">Contact Us</h4>
+      <p class="text-sm">📞 <a href="tel:09067338756" class="hover:text-yellow-200 transition">09067338756</a></p>
+      <p class="text-sm">💬 <a href="https://wa.me/2349067338756" target="_blank" class="hover:text-yellow-200 transition">Chat on WhatsApp</a></p>
+      <p class="text-sm">📍 Lagos, Nigeria</p>
+    </div>
+
+ <!-- Socials -->
+    <div class="footer-col opacity-0">
+      <h4 class="text-xl font-semibold mb-4">Follow Us</h4>
+      <div class="flex gap-4">
+        <a href="https://www.instagram.com/adrazobo_?igsh=d2Yzb2xzbjk1N2Zn&utm_source=qr" target="_blank" class="text-white text-2xl hover:scale-110 transition-transform">
+                 <!-- Instagram Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <circle cx="17.5" cy="6.5" r="1.5"></circle>
+                </svg>
+        </a>
+
+        <a href="https://www.tiktok.com/@adra.zobo?_t=ZS-90XTFYV0g69&_r=1" target="_blank" class="text-white text-2xl hover:scale-110 transition-transform">
+             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" fill="currentColor">
+             <path d="M12.5 2c.7 0 1.4.1 2.1.3a5.8 5.8 0 0 0 3.8 3.8 5.3 5.3 0 0 0 2.1.3V9a8.1 8.1 0 0 1-4.2-1.2v6.3A7.9 7.9 0 1 1 9 6.3v3.2a4.8 4.8 0 1 0 3.5 4.6V2z"/>
+             </svg>
+        </a>
+     
+    </div>
+    </div>
+
+
+  </div>
+
+  <!-- Divider -->
+  <div class="border-t border-white/30 mt-12 pt-6 text-center text-sm opacity-80">
+    © <span id="year"></span> AdraZobo. All Rights Reserved.
+  </div>
+
+  <!-- Floating bubbles for footer background -->
+  <div class="absolute inset-0 overflow-hidden pointer-events-none">
+    <div class="bubble-footer bg-white/20 w-6 h-6 rounded-full absolute bottom-0 left-10"></div>
+    <div class="bubble-footer bg-white/20 w-4 h-4 rounded-full absolute bottom-0 left-1/3"></div>
+    <div class="bubble-footer bg-white/20 w-8 h-8 rounded-full absolute bottom-0 right-1/4"></div>
+  </div>
+</footer>
+
+
+  <script>
+    // Animate Flavor Cards on scroll
+    const flavorCards = document.querySelectorAll('.flavor-card');
+    const revealOnScroll = () => {
+      const triggerBottom = window.innerHeight * 0.9;
+      flavorCards.forEach(card => {
+        const rect = card.getBoundingClientRect();
+        if (rect.top < triggerBottom) {
+          anime({
+            targets: card,
+            opacity: [0, 1],
+            translateY: [60, 0],
+            duration: 1000,
+            easing: 'easeOutExpo'
+          });
+        }
+      });
+    };
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll();
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-item').forEach(item => {
+      item.addEventListener('click', () => {
+        item.classList.toggle('active');
+      });
+    });
+
+
+    // Animate footer on scroll
+const footerCols = document.querySelectorAll('.footer-col');
+const footerObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      anime({
+        targets: entry.target,
+        opacity: [0, 1],
+        translateY: [40, 0],
+        duration: 1000,
+        easing: 'easeOutExpo'
+      });
+      footerObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.2 });
+footerCols.forEach(col => footerObserver.observe(col));
+
+// Dynamic year
+document.getElementById('year').textContent = new Date().getFullYear();
+
+
+
+  </script>
+
+</body>
+</html>
