@@ -1,0 +1,24 @@
+{
+  "name": "adrazobo",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Wisdom-Samuel7/ADZ_BUS_FOLIO.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Wisdom-Samuel7/ADZ_BUS_FOLIO/issues"
+  },
+  "homepage": "https://github.com/Wisdom-Samuel7/ADZ_BUS_FOLIO#readme",
+  "description": "",
+  "dependencies": {
+    "express": "^5.1.0",
+    "nodemon": "^3.1.10"
+  }
+}
